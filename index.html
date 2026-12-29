@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>App Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0d1017">
+<style>
+:root{--bg:#0d1017;--bg2:#161b27;--card:#1a2130;--fg:#eef1f7;--mut:#8f99ad;--bd:rgba(255,255,255,.09);--ac:#22c55e;--ac2:#0ea5e9;--sh:0 10px 30px rgba(0,0,0,.4)}
+@media (prefers-color-scheme:light){:root:not([data-t="dark"]){--bg:#f1f4f9;--bg2:#e4e9f2;--card:#fff;--fg:#151a24;--mut:#667085;--bd:rgba(20,30,50,.1);--sh:0 10px 30px rgba(20,30,60,.12)}}
+:root[data-t="light"]{--bg:#f1f4f9;--bg2:#e4e9f2;--card:#fff;--fg:#151a24;--mut:#667085;--bd:rgba(20,30,50,.1);--sh:0 10px 30px rgba(20,30,60,.12)}
+*{box-sizing:border-box}html,body{margin:0}body{background:linear-gradient(170deg,var(--bg),var(--bg2)) fixed;color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}.hid{display:none!important}a{color:inherit;text-decoration:none}
+.hd{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.hdin{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;white-space:nowrap}
+.lg{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:#fff;font-weight:900}
+#q{flex:1;min-width:0;background:var(--card);border:1px solid var(--bd);color:var(--fg);border-radius:12px;padding:10px 14px;font:inherit}
+.ib{background:var(--card);border:1px solid var(--bd);color:var(--fg);border-radius:12px;width:42px;height:42px;font-size:18px;cursor:pointer}
+#hero{margin:18px 0 6px}.hero{display:flex;align-items:center;gap:18px;padding:22px;border-radius:22px;background:linear-gradient(135deg,rgba(34,197,94,.22),rgba(14,165,233,.22)),var(--card);border:1px solid var(--bd);box-shadow:var(--sh);cursor:pointer}
+.hero .tx{flex:1;min-width:0}.hero small{color:var(--ac);font-weight:800;letter-spacing:.8px;text-transform:uppercase;font-size:11px}.hero h2{margin:2px 0 4px;font-size:26px}.hero p{margin:0 0 12px;color:var(--mut)}
+.ic{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:0 0 auto;box-shadow:0 4px 12px rgba(0,0,0,.25)}.ic.big{width:96px;height:96px;border-radius:24px}.hero .ic{width:96px;height:96px;border-radius:24px}
+.fb{display:grid;place-items:center;color:#fff;font-weight:900;font-size:28px}.ic.big.fb{font-size:40px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;padding-bottom:24px}
+.card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;cursor:pointer;transition:transform .12s,box-shadow .12s}.card:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.ci{flex:1;min-width:0}.ci h3{margin:0;font-size:16px}.ci p{margin:2px 0 6px;color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tg{display:flex;gap:5px;flex-wrap:wrap}.tg span{font-size:11px;background:var(--bg2);border-radius:6px;padding:2px 7px;color:var(--mut)}
+.get,.b.p{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:0;border-radius:999px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer}
+.bd{font-size:10px;background:var(--ac2);color:#fff;border-radius:6px;padding:2px 6px;vertical-align:middle}
+.muted{color:var(--mut);text-align:center;padding:30px 0}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheet{background:var(--bg2);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px;box-shadow:var(--sh);animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:24px}}
+.top{display:flex;gap:16px;align-items:center}.top h2{margin:0;font-size:24px}.top p{margin:2px 0 0;color:var(--mut)}.x{margin-left:auto;align-self:flex-start}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.b{display:inline-block;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:11px 20px;font-weight:800;text-align:center}.b.dis{color:var(--mut)}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 16px}.meta div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px;text-align:center}.meta b{display:block;font-size:14px}.meta span{font-size:11px;color:var(--mut)}
+.sheet h4{margin:18px 0 6px}.sheet ul{margin:0;padding-left:20px;color:var(--mut)}.sheet li{margin:3px 0}.sheet p.d{color:var(--mut);margin:0}
+.shots{display:flex;gap:10px;overflow-x:auto;padding:6px 0}.shots img{height:260px;border-radius:14px;border:1px solid var(--bd)}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin-top:16px;color:var(--mut)}details summary{cursor:pointer;color:var(--fg);font-weight:700}
+.ft{color:var(--mut);font-size:13px;text-align:center;padding:10px 16px 40px}
+</style></head><body>
+<header class="hd"><div class="wrap hdin"><a class="brand" id="brand" href="#"></a><input id="q" type="search" placeholder="Search apps and games"><button class="ib" id="th" aria-label="Switch theme">🌓</button></div></header>
+<main class="wrap"><section id="hero"></section><div class="chips" id="cats"></div><div class="grid" id="grid"></div><p class="muted hid" id="empty">No apps found.</p></main>
+<footer class="ft" id="ft"></footer>
+<div class="ov hid" id="ov"><div class="sheet" id="sheet"></div></div>
+<script src="apps.js"></script>
+<script>
+const S=window.STORE||{},A=(window.APPS||[]).slice().sort((x,y)=>(y.date||'').localeCompare(x.date||'')),$=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat='All',q='';
+function hue(n){let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))%360;return h}
+function tile(n,big){const h=hue(n);return'<div class="ic fb'+(big?' big':'')+'" style="background:linear-gradient(135deg,hsl('+h+' 70% 50%),hsl('+((h+50)%360)+' 70% 42%))">'+esc((n||'?')[0].toUpperCase())+'</div>'}
+function icon(a,big){return a.icon?'<img class="ic'+(big?' big':'')+'" src="'+esc(a.icon)+'" alt="" data-n="'+esc(a.name)+'" onerror="this.outerHTML=tile(this.dataset.n,'+(big?1:0)+')">':tile(a.name,big)}
+const soon=a=>a.status=='soon';
+function match(a){const t=[a.name,a.tagline,a.category,a.description,(a.tags||[]).join(' ')].join(' ').toLowerCase();return t.includes(q.toLowerCase())}
+function render(){
+ const cats=['All',...new Set(A.map(a=>a.category||'Other'))];
+ $('#cats').innerHTML=cats.length>2?cats.map(c=>'<button class="chip'+(c==cat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join(''):'';
+ const L=A.filter(a=>(cat=='All'||(a.category||'Other')==cat)&&match(a));
+ $('#grid').innerHTML=L.map(a=>'<article class="card" data-id="'+esc(a.id)+'" tabindex="0">'+icon(a)+'<div class="ci"><h3>'+esc(a.name)+(soon(a)?' <span class="bd">Soon</span>':'')+'</h3><p>'+esc(a.tagline)+'</p><div class="tg">'+(a.tags||[]).slice(0,3).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div><button class="get">'+(soon(a)?'Soon':'Get')+'</button></article>').join('');
+ $('#empty').classList.toggle('hid',L.length>0);
+ const f=A.find(a=>a.featured&&!soon(a));
+ $('#hero').innerHTML=f&&!q&&cat=='All'?'<div class="hero" data-id="'+esc(f.id)+'">'+icon(f,1)+'<div class="tx"><small>Featured</small><h2>'+esc(f.name)+'</h2><p>'+esc(f.tagline)+'</p><button class="get">Get it</button></div></div>':''}
+function open(id){const a=A.find(x=>x.id==id);if(!a)return;let b='';
+ if(soon(a))b='<div class="b dis">Coming soon</div>';else{
+  if(a.apk)b+='<a class="b p" href="'+esc(a.apk)+'" download>⬇ Download for Android'+(a.size?' · '+esc(a.size):'')+'</a>';
+  if(a.web)b+='<a class="b" href="'+esc(a.web)+'" target="_blank" rel="noopener">▶ Play in browser</a>';
+  for(const l of a.links||[])b+='<a class="b" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>';
+  if(!b)b='<div class="b dis">No download yet</div>'}
+ const m=[['Version',a.version],['Size',a.size],['Updated',a.date],['Category',a.category]].filter(x=>x[1]).map(x=>'<div><b>'+esc(x[1])+'</b><span>'+x[0]+'</span></div>').join('');
+ $('#sheet').innerHTML='<div class="top">'+icon(a,1)+'<div><h2>'+esc(a.name)+'</h2><p>'+esc(a.tagline)+'</p></div><button class="ib x" id="cl" aria-label="Close">✕</button></div><div class="btns">'+b+'</div>'+(m?'<div class="meta" style="grid-template-columns:repeat('+Math.min(4,m.split('<div><b>').length-1)+',1fr)">'+m+'</div>':'')+
+ ((a.screenshots||[]).length?'<div class="shots">'+a.screenshots.map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy">').join('')+'</div>':'')+
+ (a.description?'<h4>About</h4><p class="d">'+esc(a.description)+'</p>':'')+
+ ((a.features||[]).length?'<h4>Features</h4><ul>'+a.features.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+
+ (a.apk&&!soon(a)?'<details><summary>How to install on Android</summary><ol><li>Tap <b>Download for Android</b> and wait for the file to finish.</li><li>Open the downloaded file.</li><li>If Android says <b>Install blocked</b>, tap <b>Settings</b> and allow installing from this source.</li><li>Go back and tap <b>Install</b>.</li></ol><p>On iPhone, use <b>Play in browser</b> instead if the app offers it.</p></details>':'');
+ $('#ov').classList.remove('hid');document.body.style.overflow='hidden';history.replaceState(null,'','#'+a.id)}
+function close(){$('#ov').classList.add('hid');document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search)}
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('#cl')||t.id=='ov')return close();
+ const c=t.closest('.chip');if(c){cat=c.dataset.c;return render()}
+ const k=t.closest('.card,.hero');if(k&&k.dataset.id)open(k.dataset.id)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')close();if(e.key=='Enter'&&e.target.classList&&e.target.classList.contains('card'))open(e.target.dataset.id)});
+$('#q').oninput=e=>{q=e.target.value;render()};
+$('#th').onclick=()=>{const r=document.documentElement,d=r.dataset.t?r.dataset.t=='dark':!matchMedia('(prefers-color-scheme:light)').matches;r.dataset.t=d?'light':'dark'};
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);h?open(h):$('#ov').classList.add('hid')});
+document.title=S.name||'App Store';$('#brand').innerHTML='<span class="lg">'+esc((S.name||'A')[0])+'</span>'+esc(S.name||'App Store');
+$('#ft').innerHTML=esc(S.tagline||'')+'<br>© '+new Date().getFullYear()+' '+esc(S.developer||'')+(S.contact?' · <a href="mailto:'+esc(S.contact)+'" style="text-decoration:underline">'+esc(S.contact)+'</a>':'');
+render();if(location.hash.length>1)open(location.hash.slice(1));
+</script></body></html>

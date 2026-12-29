@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Add an app</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1017;color:#eef1f7;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:620px;margin:0 auto;padding:18px}h1{margin:6px 0}p{color:#8f99ad}
+label{display:block;margin:12px 0 4px;font-weight:700;font-size:13px}
+input,textarea,select{width:100%;background:#1a2130;color:#eef1f7;border:1px solid #2a3347;border-radius:10px;padding:10px;font:inherit}
+textarea{min-height:76px}.r{display:flex;gap:10px}.r>div{flex:1}
+button{margin-top:14px;width:100%;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;cursor:pointer}
+pre{background:#05070b;border:1px solid #2a3347;border-radius:12px;padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+</style></head><body><main>
+<h1>Add a new app</h1>
+<p>Fill this in. The box at the bottom writes the text you paste into <b>apps.js</b>.</p>
+<label>App name</label><input id="name" placeholder="Ludo King">
+<label>One-line description</label><input id="tagline" placeholder="Classic Ludo with friends">
+<div class="r"><div><label>Category</label><input id="category" value="Games"></div><div><label>Status</label><select id="status"><option value="live">Live</option><option value="soon">Coming soon</option></select></div></div>
+<div class="r"><div><label>Version</label><input id="version" value="1.0"></div><div><label>File size</label><input id="size" placeholder="25 MB"></div></div>
+<label>Full description</label><textarea id="description"></textarea>
+<label>Features (one per line)</label><textarea id="features"></textarea>
+<label>Tags (separated by commas)</label><input id="tags" placeholder="Board game, Multiplayer">
+<label>Android file name (same folder) (leave empty if none)</label><input id="apk" placeholder="ludo.apk">
+<label>Play-in-browser page (leave empty if none)</label><input id="web" placeholder="ludo-game.html">
+<label>Icon file</label><input id="icon" placeholder="ludo.png">
+<label><input type="checkbox" id="featured" style="width:auto"> Show in the big featured banner</label>
+<button id="cp">Copy the text</button>
+<p>Then open <b>apps.js</b>, paste it inside the list after the last <code>}</code> (keep the comma), and upload the files again.</p>
+<pre id="out"></pre>
+</main><script>
+const f=i=>document.getElementById(i),slug=s=>s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function gen(){const id=slug(f('name').value)||'new-app',o={id,name:f('name').value,tagline:f('tagline').value,category:f('category').value,icon:f('icon').value||id+'.png',version:f('version').value,size:f('size').value,date:new Date().toISOString().slice(0,10),featured:f('featured').checked,status:f('status').value,description:f('description').value,features:f('features').value.split('\n').map(x=>x.trim()).filter(Boolean),tags:f('tags').value.split(',').map(x=>x.trim()).filter(Boolean),screenshots:[],apk:f('apk').value,web:f('web').value};
+ if(!o.size)delete o.size;if(!o.description)delete o.description;if(!o.features.length)delete o.features;if(!o.tags.length)delete o.tags;if(!o.apk)delete o.apk;if(!o.web)delete o.web;
+ f('out').textContent='{\n'+Object.entries(o).map(([k,v])=>'  '+k+': '+JSON.stringify(v)).join(',\n')+'\n},'}
+document.querySelectorAll('input,textarea,select').forEach(e=>e.addEventListener('input',gen));gen();
+f('cp').onclick=async()=>{const t=f('out').textContent;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}f('cp').textContent='Copied!';setTimeout(()=>f('cp').textContent='Copy the text',1500)};
+</script></body></html>
