@@ -32,7 +32,7 @@ window.APPS = [
     ],
     tags: ["Chess", "Multiplayer", "Offline"],
     screenshots: [],                    // e.g. ["chess-1.png", "chess-2.png"]
-    apk: "royal-chess.apk",        // Android file, leave "" if none
+    apk: https://github.com/satyamgupta662822-arch/store-/releases/download/v1.0/royal-chess.apk
     web: "royal-chess-game.html" // play in the browser, leave "" if none
     // links: [{label: "Play Store", url: "https://..."}]   (optional extra buttons)
   }
