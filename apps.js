@@ -1,8 +1,8 @@
 window.STORE = {
-  name: "My Game Store",
-  tagline: "Free apps and games built by me",
-  developer: "Your Name",
-  contact: "you@example.com"
+  name: "SG AppVerse",
+  tagline: "Free apps and games built by SG",
+  developer: "SG AppVerse",
+  contact: ""
 };
 
 window.APPS = [
@@ -26,7 +26,7 @@ window.APPS = [
     ],
     tags: ["Chess", "Multiplayer", "Offline"],
     screenshots: [],
-    apk: "https://github.com/satyamgupta662822-arch/store-/releases/download/v1.0/royal-chess.apk",
+    apk: "https://github.com/sgappverse/sgappverse.github.io/releases/download/v1.0/royal-chess.apk",
     web: "royal-chess-game.html"
   }
 ];
